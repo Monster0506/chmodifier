@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="styles.css"></link>
+    <title>chmod visualizer</title>
+    <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
 </head>
 <body>
-  <h1>chmod visualiser</h1>
+  <h1>chmod visualizer</h1>
 
-<form id="grid"
-      hx-post="https://chmodifier.tjraklovits.workers.dev"
-      hx-target="#output"
-      hx-swap="innerText"
-      hx-trigger="change"
-      hx-sync="this">
+  <form id="grid"
+        hx-post="https://chmodifier.tjraklovits.workers.dev"
+        hx-target="#output"
+        hx-swap="innerText"
+        hx-trigger="change"
+        hx-sync="this"
+        hx-indicator="#loading">
     <table>
       <thead>
         <tr>
@@ -28,29 +29,34 @@
       <tbody>
         <tr>
           <th>read</th>
-          <td><input type="checkbox" name="owner_read" hx-trigger="change"></td>
-          <td><input type="checkbox" name="group_read" hx-trigger="change"></td>
-          <td><input type="checkbox" name="public_read" hx-trigger="change"></td>
+          <td><label><input type="checkbox" name="owner_read"></label></td>
+          <td><label><input type="checkbox" name="group_read"></label></td>
+          <td><label><input type="checkbox" name="public_read"></label></td>
         </tr>
         <tr>
           <th>write</th>
-          <td><input type="checkbox" name="owner_write" hx-trigger="change"></td>
-          <td><input type="checkbox" name="group_write" hx-trigger="change"></td>
-          <td><input type="checkbox" name="public_write" hx-trigger="change"></td>
+          <td><label><input type="checkbox" name="owner_write"></label></td>
+          <td><label><input type="checkbox" name="group_write"></label></td>
+          <td><label><input type="checkbox" name="public_write"></label></td>
         </tr>
         <tr>
           <th>execute</th>
-          <td><input type="checkbox" name="owner_exec" hx-trigger="change"></td>
-          <td><input type="checkbox" name="group_exec" hx-trigger="change"></td>
-          <td><input type="checkbox" name="public_exec" hx-trigger="change"></td>
+          <td><label><input type="checkbox" name="owner_exec"></label></td>
+          <td><label><input type="checkbox" name="group_exec"></label></td>
+          <td><label><input type="checkbox" name="public_exec"></label></td>
         </tr>
       </tbody>
     </table>
   </form>
 
+  <span id="loading" style="display:none">Updating...</span>
   <div id="output">000|---------</div>
-<script>
-  htmx.config.selfRequestsOnly = false;
-</script>
+
+  <script>
+    htmx.config.selfRequestsOnly = false;
+    htmx.on('htmx:responseError', () => {
+      document.getElementById('output').textContent = 'Error fetching permissions';
+    });
+  </script>
 </body>
 </html>
