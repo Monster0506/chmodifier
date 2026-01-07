@@ -91,6 +91,9 @@
         document.getElementById('grid').dispatchEvent(new Event('change'));
     }
     });
+    htmx.on('htmx:load', () =>{
+        document.getElementById('grid').dispatchEvent(new Event('change'));
+    });
 
   </script>
 </body>
