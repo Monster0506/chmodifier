@@ -9,7 +9,36 @@
 </head>
 <body>
   <h1>chmod visualizer</h1>
-
+<div id="presets">
+    <button hx-post="https://chmodifier.tjraklovits.workers.dev"
+            hx-target="#grid tbody"
+            hx-swap="innerHTML"
+            hx-vals='{"preset": "755"}'>755</button>
+    <button hx-post="https://chmodifier.tjraklovits.workers.dev"
+            hx-target="#grid tbody"
+            hx-swap="innerHTML"
+            hx-vals='{"preset": "644"}'>644</button>
+    <button hx-post="https://chmodifier.tjraklovits.workers.dev"
+            hx-target="#grid tbody"
+            hx-swap="innerHTML"
+            hx-vals='{"preset": "777"}'>777</button>
+    <button hx-post="https://chmodifier.tjraklovits.workers.dev"
+            hx-target="#grid tbody"
+            hx-swap="innerHTML"
+            hx-vals='{"preset": "700"}'>700</button>
+    <button hx-post="https://chmodifier.tjraklovits.workers.dev"
+            hx-target="#grid tbody"
+            hx-swap="innerHTML"
+            hx-vals='{"preset": "600"}'>600</button>
+    <button hx-post="https://chmodifier.tjraklovits.workers.dev"
+            hx-target="#grid tbody"
+            hx-swap="innerHTML"
+            hx-vals='{"preset": "640"}'>640</button>
+    <button hx-post="https://chmodifier.tjraklovits.workers.dev"
+            hx-target="#grid tbody"
+            hx-swap="innerHTML"
+            hx-vals='{"preset": "750"}'>750</button>
+  </div>
   <form id="grid"
         hx-post="https://chmodifier.tjraklovits.workers.dev"
         hx-target="#output"
