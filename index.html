@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+</head>
+<body>
+  <h1>chmod visualiser</h1>
+
+<form id="grid"
+      hx-post="https://chmodifier.tjraklovits.workers.dev"
+      hx-target="#output"
+      hx-swap="innerText"
+      hx-trigger="change"
+      hx-sync="this">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>owner</th>
+          <th>group</th>
+          <th>public</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>read</th>
+          <td><input type="checkbox" name="owner_read" hx-trigger="change"></td>
+          <td><input type="checkbox" name="group_read" hx-trigger="change"></td>
+          <td><input type="checkbox" name="public_read" hx-trigger="change"></td>
+        </tr>
+        <tr>
+          <th>write</th>
+          <td><input type="checkbox" name="owner_write" hx-trigger="change"></td>
+          <td><input type="checkbox" name="group_write" hx-trigger="change"></td>
+          <td><input type="checkbox" name="public_write" hx-trigger="change"></td>
+        </tr>
+        <tr>
+          <th>execute</th>
+          <td><input type="checkbox" name="owner_exec" hx-trigger="change"></td>
+          <td><input type="checkbox" name="group_exec" hx-trigger="change"></td>
+          <td><input type="checkbox" name="public_exec" hx-trigger="change"></td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+
+  <div id="output">000|---------</div>
+<script>
+  htmx.config.selfRequestsOnly = false;
+</script>
+</body>
+</html>
