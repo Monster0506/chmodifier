@@ -11,31 +11,31 @@
   <h1>chmod visualizer</h1>
 <div id="presets">
     <button hx-post="https://chmodifier.tjraklovits.workers.dev"
-            hx-target="#grid tbody"
+            hx-target="#table"
             hx-swap="innerHTML"
             hx-vals='{"preset": "755"}'>755</button>
     <button hx-post="https://chmodifier.tjraklovits.workers.dev"
-            hx-target="#grid tbody"
+            hx-target="#table"
             hx-swap="innerHTML"
             hx-vals='{"preset": "644"}'>644</button>
     <button hx-post="https://chmodifier.tjraklovits.workers.dev"
-            hx-target="#grid tbody"
+            hx-target="#table"
             hx-swap="innerHTML"
             hx-vals='{"preset": "777"}'>777</button>
     <button hx-post="https://chmodifier.tjraklovits.workers.dev"
-            hx-target="#grid tbody"
+            hx-target="#table"
             hx-swap="innerHTML"
             hx-vals='{"preset": "700"}'>700</button>
     <button hx-post="https://chmodifier.tjraklovits.workers.dev"
-            hx-target="#grid tbody"
+            hx-target="#table"
             hx-swap="innerHTML"
             hx-vals='{"preset": "600"}'>600</button>
     <button hx-post="https://chmodifier.tjraklovits.workers.dev"
-            hx-target="#grid tbody"
+            hx-target="#table"
             hx-swap="innerHTML"
             hx-vals='{"preset": "640"}'>640</button>
     <button hx-post="https://chmodifier.tjraklovits.workers.dev"
-            hx-target="#grid tbody"
+            hx-target="#table"
             hx-swap="innerHTML"
             hx-vals='{"preset": "750"}'>750</button>
   </div>
@@ -55,7 +55,7 @@
           <th>public</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="table">
         <tr>
           <th>read</th>
           <td><label><input type="checkbox" name="owner_read"></label></td>
@@ -86,6 +86,12 @@
     htmx.on('htmx:responseError', () => {
       document.getElementById('output').textContent = 'Error fetching permissions';
     });
+    htmx.on('htmx:afterSwap', (evt) => {
+    if (evt.detail.target.id === 'table') {
+        document.getElementById('grid').dispatchEvent(new Event('change'));
+    }
+    });
+
   </script>
 </body>
 </html>
