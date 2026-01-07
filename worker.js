@@ -83,8 +83,9 @@ export default {
       return new Response("Method not allowed", { status: 405 });
     }
 
-    const url = new URL(req.url);
-    const query = url.searchParams.get('preset');
+    const form = await req.formData();
+    const query = form.get("preset");
+
     if (query){
       return new Response(createPreset(query), {
         headers: {
@@ -95,7 +96,6 @@ export default {
       });    
     }
 
-    const form = await req.formData();
     const out = calcPerm(form);
     return new Response(out, {
       headers: {
